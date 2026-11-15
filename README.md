@@ -26,6 +26,7 @@ The descriptions are public and anonymized. No client names, client data or inte
 - Every page has its own share image, written by Chrome at build time from the same content file. The build fails if the text doesn't fit.
 - The site used to have a Hebrew version; its old addresses under `/he/` forward to the English pages.
 - Pages render at build time and work without JavaScript.
+- `robots.txt`, `sitemap.xml` and each page's structured data (JSON-LD) are generated at build time from the same content file.
 
 Coding agents wrote most of the code. I set the requirements and the behavior, and checked the result.
 

@@ -14,10 +14,16 @@ function shareImage(page: string, alt: string) {
   };
 }
 
+// The descriptive name of a case study, for search results and structured data:
+// its CV title (cv.work), since the visible H1 is a headline without the topic.
+export function caseTitle(project: CaseStudy) {
+  return resume.cv.work[project.slug]?.title ?? project.title;
+}
+
 export function portfolioMetadata(project?: CaseStudy): Metadata {
   const data = resume;
   const title = project
-    ? `${project.title} | ${data.name}`
+    ? `${caseTitle(project)} — Case Study | ${data.name}`
     : `${data.name} — ${data.title}`;
   const description = project?.summary ?? data.summary;
   const path = project ? casePath(project.slug) : homePath;
@@ -36,7 +42,7 @@ export function portfolioMetadata(project?: CaseStudy): Metadata {
       url: path,
       siteName: data.name,
       locale: "en_US",
-      type: "website",
+      type: project ? "article" : "website",
       images: [image],
     },
     twitter: {
@@ -51,18 +57,20 @@ export function portfolioMetadata(project?: CaseStudy): Metadata {
 export function cvMetadata(): Metadata {
   const data = resume;
   const title = `${data.name} — ${data.cv.title}`;
+  // The CV's own summary, so /cv/ and / don't share a description.
+  const description = data.cv.summary;
   const image = shareImage("cv", title);
   return {
     metadataBase: new URL(siteOrigin),
     title,
-    description: data.summary,
+    description,
     icons: { icon: "/icon.png" },
     alternates: {
       canonical: cvPath,
     },
     openGraph: {
       title,
-      description: data.summary,
+      description,
       url: cvPath,
       siteName: data.name,
       locale: "en_US",
@@ -72,7 +80,7 @@ export function cvMetadata(): Metadata {
     twitter: {
       card: "summary_large_image",
       title,
-      description: data.summary,
+      description,
       images: [image],
     },
   };
