@@ -17,7 +17,6 @@ export function Document({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
-      dir="ltr"
       className={`${inter.variable} ${mono.variable}`}
     >
       <body>{children}</body>

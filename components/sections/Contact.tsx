@@ -30,7 +30,7 @@ export function Contact({
               target="_blank"
               rel="noopener noreferrer"
             >
-              <bdi>{data.contact.email}</bdi>
+              {data.contact.email}
               <Arrow diagonal />
             </a>
             <CopyEmail
@@ -47,12 +47,12 @@ export function Contact({
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <bdi>{link.label}</bdi>
+                {link.label}
                 <Arrow diagonal />
               </a>
             ))}
             <a href={cvFile} target="_blank" rel="noopener noreferrer">
-              <bdi>{data.contact.cv}</bdi>
+              {data.contact.cv}
               <Arrow diagonal />
             </a>
           </div>

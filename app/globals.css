@@ -1634,7 +1634,7 @@ svg {
   }
 }
 
-/* ---------- Printable CV (/cv/, /he/cv/) ---------- */
+/* ---------- Printable CV (/cv/) ---------- */
 .cv-screen {
   min-height: 100vh;
   padding-block: 28px 56px;

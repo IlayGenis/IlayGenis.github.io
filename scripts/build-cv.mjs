@@ -20,7 +20,7 @@ import { launchChrome, sleep } from "./chrome.mjs";
 const outDir = path.resolve("out");
 const targets = [
   // `aliases`: older addresses that keep serving the same document.
-  { locale: "en", route: "/cv/", file: "cv/ilay-genis-cv.pdf", aliases: ["cv/ilay-genis-cv-en.pdf"] },
+  { route: "/cv/", file: "cv/ilay-genis-cv.pdf", aliases: ["cv/ilay-genis-cv-en.pdf"] },
 ];
 const A4 = { widthIn: 8.27, heightIn: 11.69, widthPx: 794, heightPx: 1123 };
 
@@ -135,7 +135,7 @@ try {
       });
       await sleep(200);
       const { data } = await cdp.send("Page.captureScreenshot", { format: "png" });
-      const shot = path.join(process.env.CV_SHOTS_DIR, `cv-${t.locale}-print.png`);
+      const shot = path.join(process.env.CV_SHOTS_DIR, "cv-print.png");
       writeFileSync(shot, Buffer.from(data, "base64"));
       console.log(`build-cv: saved ${shot}`);
     }

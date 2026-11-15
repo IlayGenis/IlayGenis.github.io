@@ -43,7 +43,7 @@ const escapeHtml = (text) =>
 
 function cardHtml(card) {
   return `<!doctype html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <meta charset="utf-8">
 <style>
   ${fontCss}
@@ -70,7 +70,7 @@ function cardHtml(card) {
   .title .detail { margin-block-start: 28px; }
 </style>
 <body class="${card.layout}">
-  <div class="prompt"><bdi dir="ltr">${escapeHtml(card.prompt)}</bdi></div>
+  <div class="prompt">${escapeHtml(card.prompt)}</div>
   <div class="headline">${escapeHtml(card.headline)}</div>
   <div class="accent">${escapeHtml(card.accent)}</div>
   <div class="detail">${escapeHtml(card.detail)}</div>

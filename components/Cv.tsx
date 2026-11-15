@@ -26,7 +26,7 @@ export function Cv() {
           <div className="cv-identity">
             <h1>{data.name}</h1>
             <p className="cv-role">
-              <bdi>{data.title}</bdi>
+              {data.title}
             </p>
             <p className="cv-note">
               {data.cv.available} · {data.cv.location}
@@ -35,18 +35,18 @@ export function Cv() {
           </div>
           <ul className="cv-links">
             <li>
-              <bdi>{data.contact.email}</bdi>
+              {data.contact.email}
             </li>
             {data.contact.links.map((link) => (
               <li key={link.href}>
                 <a href={link.href}>
-                  <bdi>{shown(link.href, link.label)}</bdi>
+                  {shown(link.href, link.label)}
                 </a>
               </li>
             ))}
             <li>
               <a href={`${siteOrigin}${homePath}`}>
-                <bdi>{site}</bdi>
+                {site}
               </a>
             </li>
           </ul>
@@ -60,12 +60,12 @@ export function Cv() {
               <h2>{data.cv.labels.experience}</h2>
               <div className="cv-job">
                 <h3>
-                  <bdi>{data.title}</bdi>
+                  {data.title}
                 </h3>
                 <span className="cv-period">{data.experience.period}</span>
               </div>
               <p className="cv-job-title">
-                <bdi>{data.experience.company}</bdi>, {data.experience.tagline}
+                {data.experience.company}, {data.experience.tagline}
               </p>
               <p>{data.cv.experience.intro}</p>
               <ul className="cv-items">
@@ -89,7 +89,7 @@ export function Cv() {
                 <ul className="cv-tags">
                   {data.cv.skills.map((item) => (
                     <li key={item}>
-                      <bdi>{item}</bdi>
+                      {item}
                     </li>
                   ))}
                 </ul>

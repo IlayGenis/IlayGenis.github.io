@@ -44,7 +44,7 @@ export function CaseStudy({ project }: { project: CaseData }) {
               <ul className="tags">
                 {project.technologies.map((tech) => (
                   <li key={tech}>
-                    <bdi>{tech}</bdi>
+                    {tech}
                   </li>
                 ))}
               </ul>

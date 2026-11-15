@@ -21,10 +21,9 @@ The descriptions are public and anonymized. No client names, client data or inte
 ## How the site is built
 
 - A static export of Next.js, deployed to GitHub Pages on every push to `main`.
-- All content comes from one file (`data/resume.ts`).
+- All content comes from one file (`data/resume.ts`). The site and CV are in English only.
 - The CV is a page on the site, printed to PDF at build time. The build fails if the PDF runs past one page.
 - Every page has its own share image, written by Chrome at build time from the same content file. The build fails if the text doesn't fit.
-- The site used to have a Hebrew version; its old addresses under `/he/` forward to the English pages.
 - Pages render at build time and work without JavaScript.
 - `robots.txt`, `sitemap.xml` and each page's structured data (JSON-LD) are generated at build time from the same content file.
 
