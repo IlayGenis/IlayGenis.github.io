@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
 import { CaseStudy } from "@/components/CaseStudy";
+import { JsonLd } from "@/components/metadata/JsonLd";
+import { caseJsonLd } from "@/lib/structured-data";
 import { resume } from "@/data/resume";
 import { portfolioMetadata } from "@/lib/metadata";
 
@@ -20,5 +22,10 @@ export default async function CasePage({ params }: Props) {
   const { slug } = await params;
   const project = resume.projects.find((item) => item.slug === slug);
   if (!project) notFound();
-  return <CaseStudy project={project} />;
+  return (
+    <>
+      <JsonLd data={caseJsonLd(project)} />
+      <CaseStudy project={project} />
+    </>
+  );
 }

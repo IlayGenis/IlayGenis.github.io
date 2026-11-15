@@ -42,7 +42,7 @@ export function Portfolio() {
         <section id="top" className="hero container">
           <div className="hero-grid">
             <div className="hero-main">
-              <p className="eyebrow" dir="ltr">
+              <p className="eyebrow">
                 {data.hero.eyebrow}
               </p>
               <h1>
@@ -126,7 +126,7 @@ export function Portfolio() {
                   <ul className="tags">
                     {project.technologies.map((tech) => (
                       <li key={tech}>
-                        <bdi>{tech}</bdi>
+                        {tech}
                       </li>
                     ))}
                   </ul>
@@ -154,7 +154,7 @@ export function Portfolio() {
             <div className="experience-grid">
               <div className="role-summary">
                 <h3 className="role-title">
-                  <bdi>{data.title}</bdi>
+                  {data.title}
                 </h3>
                 <div className="role-company">
                   <span className="company-symbol" aria-hidden="true">
@@ -162,7 +162,7 @@ export function Portfolio() {
                   </span>
                   <div>
                     <p className="company-name">
-                      <bdi>{data.experience.company}</bdi>, {data.experience.tagline}
+                      {data.experience.company}, {data.experience.tagline}
                     </p>
                     <p>{data.experience.period}</p>
                   </div>
