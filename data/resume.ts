@@ -188,7 +188,7 @@ export const resume: ResumeData = {
       "delivery-operations": {
         title: "WhatsApp Delivery Operations System",
         summary:
-          "Designed and shipped a production WhatsApp system for a nationwide delivery client, connecting onboarding, orders, and courier coordination (Python, TypeScript, Supabase), and built a simulator to test it. The system moved the owner from running every order by phone to supervising from a dashboard.",
+          "Turned a client’s request for a WhatsApp agent into a production operations system for a nationwide delivery company (TypeScript, Node.js, Supabase), tested in a simulator I built. The owner moved from running every order by phone to supervising from a dashboard.",
       },
       "campaign-review": {
         title: "Outbound Campaign Analysis & Failure Diagnosis",
@@ -331,69 +331,82 @@ export const resume: ResumeData = {
     {
       slug: "delivery-operations",
       number: "B",
-      category: "WHATSAPP AGENT",
-      title: "Delivery operations, connected.",
+      category: "WHATSAPP OPERATIONS",
+      title: "The system behind the agent he asked for.",
       summary:
-        "A WhatsApp operations system for a nationwide delivery company: customer onboarding, order intake and courier coordination, built with coding agents and delivered to production.",
+        "The owner of a nationwide delivery company asked for a WhatsApp agent; I proposed and delivered the operational system behind it: customer onboarding, order intake, courier dispatch and a dashboard he runs it from, built with coding agents and taken to production.",
       status: "Delivered to production",
-      technologies: ["Python", "TypeScript", "Supabase"],
+      technologies: ["TypeScript", "Node.js", "Supabase", "Next.js"],
       diagram: {
         label: "THE PATH OF A DELIVERY",
         steps: ["Customer", "Order", "Coordination", "Courier"],
         caption: "Every message becomes a record: customer, order, courier, status",
       },
-      role: "Requirements, product behavior, the flows and the testing, on my own from start to finish. Coding agents wrote most of the code; I decided what it should do and checked whether it did, first in a simulator and then on the company’s real number.",
+      role: "Discovery with the owner, the design of the system, the spec, the testing and the handover, on my own from start to finish. Coding agents wrote most of the code; I decided what it should do and checked that it did.",
       sections: [
         {
           title: "What was needed",
           paragraphs: [
-            "A nationwide delivery company needed its customer intake and its courier operations in one connected system. The whole operation already ran on WhatsApp, customers and couriers alike, so the system had to fit into a live business rather than replace it.",
-            "The scope was wider than a chat bot: new customer registration, order intake, courier registration on top of an existing courier database, and an operational dashboard. The hard part is not the chat. It is that every message has to become a record the operation can act on: a customer, an order, a courier, a status.",
+            "The owner of a nationwide delivery company was running the operation himself, one message at a time. Customers wrote to him privately or in their office’s WhatsApp group. He worked out the distance, the size and the urgency of each delivery, set the customer’s price and the courier’s pay, and typed the order into a Telegram bot run by an outside vendor, which posted it to courier groups across the country. All of it already ran on WhatsApp, so whatever came next had to fit into a business that could not stop.",
+            "What he asked for was a WhatsApp agent to take those conversations off his hands. In discovery I started from how the business actually ran, and it became clear that the conversations were not the real problem. Every order depended on him being available, and nothing tied a customer’s message, the courier who took it and its status together. An agent that only took over his conversations would still leave him watching every step.",
           ],
         },
         {
-          title: "One delivery, end to end",
+          title: "From a chat bot to an operating system",
           paragraphs: [
-            "A customer writes on WhatsApp what to send and where. If the number is known, the bot takes the order; if not, it registers the customer first. The order goes out to the couriers’ WhatsApp groups, couriers answer in private, and the system has five minutes to pick the best registered one: time to the pickup, vehicle type, and a rating built from what customers said about their earlier deliveries.",
-            "A courier the system does not know is asked for details, the vehicle, and a photo of an ID before getting anything. The chosen courier gets the details in private, and the customer gets a message at every status change the courier reports. Customers who prefer a person are not answered by the bot at all: the owner enters their orders in the dashboard, and they go out to the groups the same way.",
+            "Early in discovery I proposed building more than a chat agent: an operational system with its own database and a dashboard, where the owner could see active and past deliveries, customers and couriers, and step in by hand when needed. Every message had to become a record the operation could act on: a customer, an order, a courier, a status. The owner agreed, because it would let him supervise the operation instead of running every step of it.",
+            "The Telegram bot was the other thing I questioned. Kept as the link to the couriers, it would have sat between every order and the replies to it, with no consistent identifier tying a courier’s answer back to its delivery. So dispatch moved into the system itself: orders go out to the courier groups from it, replies come back to it, and the paid outside vendor was no longer needed.",
           ],
         },
         {
-          title: "Flows before code",
+          title: "Rules that lived in the owner’s head",
           paragraphs: [
-            "I wrote the flows and the expected behavior before any code, so that there was something to judge the implementation against. I worked them out with the business owner, from their experience of how the operation ran before the system, and they had to match how it actually works, down to details like matching the size of a shipment to the type of vehicle that can carry it.",
-            "The data layer was Supabase. I worked on the schemas, tables and indexes, choosing the indexes around the queries the application actually ran, and every schema change shipped as a numbered, forward-only migration: once a change had shipped, it was never edited, only followed by the next one. Application logic was Python and TypeScript.",
+            "Most of how the business worked had never been written down; it lived in the owner’s head. My part in discovery was to find the rules a system would need and get him to state them. The path of a delivery came out of that: a customer orders on WhatsApp, the order goes out to the courier groups, interested couriers reply in private, and the system picks one by fit: the right vehicle, the time to the pickup, and a rating built from what customers said after earlier deliveries. An urgent order skips the comparison: the first suitable courier to commit gets it, because there speed is worth more than the best match. Every status change the courier reports goes back to the customer.",
+            "Some rules only took shape where the two kinds of knowledge met. Thinking through how the system would hand orders to couriers, I saw that it could not send every order to every courier. He knew exactly where the limits were: how many boxes each vehicle carries, from a scooter to a van, and what a truck’s pallets allow. I brought the question and he brought the numbers, and together they became limits the system enforces. His business number was also his private number. He could tell at a glance which chats were personal; the agent needed a rule for it, staying out of those chats while still answering a new number that wrote in to order. Business hours, scheduled orders and a polite refusal outside them came out of the same conversations.",
+            "One requirement was his: the agent had to take orders inside his clients’ office groups, not only in private chats. Before committing to it, I tested it against a real WhatsApp API connection, working with the group ID, instead of assuming the feature was there because general documentation said so.",
           ],
         },
         {
-          title: "Building with coding agents",
+          title: "Where the model does not decide",
           paragraphs: [
-            "Coding agents wrote most of the system. Each feature went through the same loop: define what it should do in the flow document, let the agent implement it, then read the result and run it, not to admire the code but to find where it does something the flow did not say. What the agent could not know, the operation’s rules and the technical decisions between options, stayed with me.",
-            "The operational dashboard was part of the same product and went through the same loop. It gives the business owner full control over the operation: switch the bot on and off, silence its replies for one number, blacklist a courier, enter a delivery by hand, work out what each customer owes for the month, and change the numbers the flows run on, such as pricing per kilometer and per vehicle type.",
+            "Not every decision belonged to the agent. I asked the owner what kinds of deliveries he handled, and which of them he would want to keep in his own hands once the system was assigning couriers on its own. His answers drew the line. Legal documents, cash transfers, valuables and unusually large hauls go out to the couriers like any other order, but are never assigned automatically: the system gathers the couriers who are interested, and the owner makes the choice. Legal deliveries also get their price from him, and routes with several stops go straight to him. A mistake there costs too much to leave to a model. The same limit is enforced in the database: the agent runs under its own role, which can write to the operational tables but cannot touch pricing or configuration, so even a manipulated conversation cannot change what the business charges.",
+            "Promises got the same treatment. While building, I added a check on the deadline a customer asks for: the system compares it with the estimated travel time plus a margin for assignment and pickup, and if it does not look realistic, the owner is alerted and the customer is told, instead of getting a promise nobody can keep. In testing, the agent once told a customer their order was in when nothing had been created. A convincing reply is not proof that anything happened, so the confirmation now comes from the code, sent only once the order record exists, and a confirmation the model writes on its own with no order behind it is replaced with the truth. A promise to check with the courier that the agent never acted on is carried out by the code itself.",
+            "Some customers simply preferred to deal with the owner. He told me that; I turned it into how the system works. The agent can be silenced for a single customer, a conversation can be handed over to him, the system records who is handling it so that he and the agent never answer at the same time, and an order he enters by hand in the dashboard goes out to the couriers like any other, while a customer’s request to cancel reaches him for approval before anything is cancelled.",
+            "Where to draw the line between the model and the code also depended on the channel. WhatsApp allows something a voice call does not: a path fixed in advance. The customer and courier flows each have a fixed, step-by-step version that runs without the model, so the operation can keep going without it. Voice does not offer that option: a spoken conversation cannot be put on rails without turning into a menu. The rule I took from this project: the model handles the language, and anything that has to happen is decided or checked in code.",
           ],
         },
         {
-          title: "What the model promises, code checks",
+          title: "Building against a spec",
           paragraphs: [
-            "What this project showed most clearly: a model can promise something and not do it. It tells the customer the order is in, and the record behind it is simply not there. So nothing that matters rests on the model’s word. For every promise it makes I built a gate in code that checks whether the thing actually happened, and corrects it when it did not.",
-            "Something WhatsApp allows and a voice call does not: a path fixed in advance for every situation. Every flow has a version that runs without the model at all, step by step, so if the model’s API fails, the conversation continues on rails instead of stopping. Voice does not give you that option: a spoken conversation cannot be put on rails without turning into a menu.",
+            "Everything discovery produced, the owner’s answers and the rules behind them, went into a detailed spec I wrote with a coding agent in planning mode: the customer’s path and the courier’s, the states a delivery moves through, the rules, and what the system should answer at each point. From then on, that document was the reference, not the code.",
+            "Coding agents wrote most of the system, in TypeScript on Node.js, with Supabase and a Next.js dashboard. Each feature went through the same loop: define it in the spec, let the agent build it, then read the result and run it, not to admire the code but to find where it does something the spec does not say. When it did, I decided which of the two was wrong. A gap in the spec got a justified update; anything else was fixed in the code. The operation’s rules, the choices between technical options and the final check that the system does what it should stayed with me.",
           ],
         },
         {
           title: "Simulator first, then a real number",
           paragraphs: [
-            "Testing started in a simulator I built, where every flow could be run end to end without a phone, a customer or a courier involved, and stayed there until the behavior matched the flow document. Only then did it move to a real company number, with the same flows run again as real WhatsApp conversations. Anything that broke was judged against the document, not against what the code happened to do.",
+            "Testing started in a simulator I built, connected to a separate copy of the database, where every flow could run end to end without a real customer or courier involved. I had a coding agent write in to the system as a customer and as a courier, through scenarios I defined, while the system’s own agent answered as it would in production: the normal path, the exceptions, repeated messages, and anything that could create a duplicate or leave an action half done. The runs were not only a final check; what they found led to further protections.",
+            "The system guards against exactly those cases. Every incoming WhatsApp message is stored under its unique message ID, so a message delivered twice is processed once. Each order attempt carries its own key, and the database refuses a second order with the same key. A courier’s claim only succeeds if the delivery is still open at that moment, so when two couriers answer at once, one gets it and the other is told it is taken. And the database will not let one courier hold two active deliveries. The conversation is never the record either: the agent’s memory of a chat and the delivery itself are kept apart, so resetting a conversation never touches an order, and a customer asking where their delivery is gets the answer from the order, not from what the model remembers.",
+            "Only when the behavior matched the spec did the system move to a real number, with the same flows run again as real WhatsApp conversations. Anything that broke was judged against the spec, not against what the code happened to do.",
           ],
         },
         {
-          title: "Outcome",
+          title: "What production showed",
           paragraphs: [
-            "The system went into production and brought customer onboarding, order intake and courier coordination into one product, on WhatsApp, with every message ending up as a record the operation could act on. It was delivered whole: the data layer, the application logic, the conversations and the dashboard. From that point the owner was no longer running every order by phone: the bot handled the orders, and the owner supervised from the dashboard.",
+            "In production, one order went out to about a hundred courier groups twice. The broadcast itself had worked; the problem was in what watched it. A check ran every 15 seconds to see whether pending actions had finished, and a broadcast was marked as done only after the last group had received it. In the simulator there were far fewer groups and the messages went out at a different pace, so a broadcast always finished within those 15 seconds. With about a hundred real groups and pauses between messages, it took longer. The check found no “done” mark, took the broadcast for one that had never happened, and started it again.",
+            "The check could not tell “not started” from “still running”. I fixed it at that point: a broadcast is now marked as in progress the moment it starts, so the check sees it running and leaves it alone. That was simpler than confirming every message separately, and it closed the gap production had exposed. What I took from it: a simulator proves the logic, not the scale or the timing, so the first days in production need closer watching than the ones after.",
+          ],
+        },
+        {
+          title: "Handover and outcome",
+          paragraphs: [
+            "Handover was a meeting of about forty minutes with the owner. I walked him through the dashboard in the order he would use it to run the business: active and past deliveries, customers, approved couriers, vehicle types and locations, ratings, and the actions only he takes. It gives him full control over the operation: switch the agent on and off, silence it for one number, block a courier, enter a delivery by hand, see what each customer owes for the month, and change the numbers the flows run on, such as pricing per kilometer and per vehicle type. In that meeting we connected his own number to the system and ran a manual order for a customer he handles himself. The engineering testing was mine, not his; the meeting was for seeing the system through his working day and making the move from the old way clear.",
+            "The system went into production whole: the data layer, the application logic, the conversations and the dashboard. Customer onboarding, order intake and courier dispatch, which had all run through him and an outside bot, now ran through one system, with every message ending up as a record. The owner’s role changed from running every order to supervising the operation and stepping in on the exceptions. For that to work, the exceptions have to reach him: the system alerts him when no courier has taken an order within a set time, or when a pickup or a delivery runs late, and at his request the alerts also go to a second number for when he is away from the dashboard.",
           ],
         },
       ],
       takeaway:
-        "A model can promise something and not do it. Anything that matters is checked in code, and anything that must always work has a path that does not need the model at all.",
+        "What a client asks for is where discovery starts, not where it ends. What made this system work came from his knowledge of the business, and from the questions he had not thought to ask.",
     },
     {
       slug: "campaign-review",
