@@ -1663,6 +1663,12 @@ svg {
   background: #fff;
   color: var(--ink);
   box-shadow: 0 18px 50px rgb(32 39 32 / 14%);
+  /* Static fonts from app/cv/fonts.ts: variable fonts print as Type 3. */
+  font-family: var(--font-cv-sans), sans-serif;
+  /* Inter's contextual alternates swap in case-sensitive glyphs (the hyphen
+     in "AI-Assisted", a parenthesis before a capital) that some PDF text
+     extractors map to private-use characters instead of the real ones. */
+  font-variant-ligatures: no-contextual;
   font-size: 9.25pt;
   line-height: 1.36;
 }
@@ -1674,10 +1680,6 @@ svg {
   color: inherit;
 }
 .cv-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 24px;
   padding-block-end: 10pt;
   border-bottom: 1px solid var(--ink);
 }
@@ -1697,32 +1699,24 @@ svg {
   margin-block-start: 2pt;
 }
 .cv-links {
-  flex-shrink: 0;
-  text-align: end;
-  font-family: var(--font-jetbrains-mono), monospace;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 12pt;
+  margin-block-start: 5pt;
+  font-family: var(--font-cv-mono), monospace;
   font-size: 8pt;
-  line-height: 1.65;
-}
-.cv-columns {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  gap: 20pt;
-  padding-block-start: 10pt;
+  line-height: 1.5;
 }
 .cv-summary {
+  margin-block-start: 10pt;
   font-size: 10pt;
   line-height: 1.42;
 }
 .cv-section {
   margin-block-start: 11pt;
 }
-/* Keep this offset: starting level with the summary makes pdftotext interleave
-   the two columns in the PDF's extracted text. */
-.cv-side > .cv-section:first-child {
-  margin-block-start: 7pt;
-}
 .cv-section h2 {
-  font-family: var(--font-jetbrains-mono), monospace;
+  font-family: var(--font-cv-mono), monospace;
   font-size: 7.4pt;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -1762,20 +1756,23 @@ svg {
 .cv-items strong {
   font-weight: 600;
 }
-.cv-side .cv-items {
+/* One running line of skills; a skill never breaks across lines. */
+.cv-skills span {
+  white-space: nowrap;
+}
+.cv-background {
   margin-block-start: 0;
-  gap: 8pt;
 }
-.cv-side .cv-items li {
-  display: grid;
-}
-.cv-side .cv-items strong {
-  display: block;
-}
+/* Title, detail and text run on as one paragraph per entry; the spaces
+   keep the three apart in extracted text as well as on the page. */
 .cv-detail {
-  display: block;
   font-size: 8.6pt;
-  white-space: pre-line;
+}
+.cv-detail::before {
+  content: " · ";
+}
+.cv-detail::after {
+  content: " ";
 }
 .cv-ownership {
   margin-block-start: 9pt;
@@ -1785,9 +1782,6 @@ svg {
 }
 .cv-ownership h3 {
   margin-block-end: 2pt;
-}
-.cv-selected {
-  margin-block-start: 12pt;
 }
 .cv-work {
   display: grid;
@@ -1800,7 +1794,7 @@ svg {
   margin-block-end: 1pt;
 }
 .cv-number {
-  font-family: var(--font-jetbrains-mono), monospace;
+  font-family: var(--font-cv-mono), monospace;
   font-weight: 400;
   color: var(--cv-muted);
   font-size: 7.4pt;
@@ -1813,28 +1807,6 @@ svg {
   white-space: nowrap;
   margin-inline-start: 2pt;
 }
-/* Tags as running text with a middle dot, as on the site: bordered chips
-   wrapped early and cost a line each. Each tag carries its dot in front;
-   the list is pulled back by one dot's width inside a clipping wrapper, so
-   the dot that starts a line is cut off and no line ends with a dot. */
-.cv-tags-clip {
-  overflow: hidden;
-}
-.cv-tags {
-  display: flex;
-  flex-wrap: wrap;
-  margin-inline-start: -12pt;
-}
-.cv-tags li {
-  white-space: nowrap;
-}
-.cv-tags li::before {
-  content: "·";
-  display: inline-block;
-  inline-size: 12pt;
-  text-align: center;
-  color: var(--cv-muted);
-}
 @media screen and (max-width: 860px) {
   .cv-screen {
     padding-block: 20px 40px;
@@ -1846,16 +1818,8 @@ svg {
     padding: 24px 20px;
     font-size: 14px;
   }
-  .cv-head {
-    flex-direction: column;
-    align-items: flex-start;
-  }
   .cv-links {
-    text-align: start;
     font-size: 12px;
-  }
-  .cv-columns {
-    grid-template-columns: 1fr;
   }
   .cv-summary {
     font-size: 15px;
@@ -1863,7 +1827,7 @@ svg {
   .cv-section h2 {
     font-size: 11px;
   }
-  .cv-tags li,
+  .cv-skills,
   .cv-detail {
     font-size: 13px;
   }

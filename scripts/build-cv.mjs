@@ -6,6 +6,9 @@
 // exactly one page.
 //
 // Optional: CV_SHOTS_DIR=<dir> also saves a print-media screenshot.
+// Optional, local only: CV_ALLOW_OVERFLOW=1 turns a multi-page PDF into a
+// warning while CV content is still being drafted. It is ignored when CI is
+// set (GitHub Actions sets it), so a deploy still fails on more than one page.
 import {
   existsSync,
   mkdirSync,
@@ -22,6 +25,7 @@ const targets = [
   // `aliases`: older addresses that keep serving the same document.
   { route: "/cv/", file: "cv/ilay-genis-cv.pdf", aliases: ["cv/ilay-genis-cv-en.pdf"] },
 ];
+const allowOverflow = process.env.CV_ALLOW_OVERFLOW === "1" && !process.env.CI;
 const A4 = { widthIn: 8.27, heightIn: 11.69, widthPx: 794, heightPx: 1123 };
 
 function fail(message) {
@@ -164,8 +168,13 @@ try {
       `build-cv: ${t.route} → out/${t.file} (${Math.round(pdf.length / 1024)} KB, ${pages} page${pages === 1 ? "" : "s"}, sheet ${Math.round(height)}px = ${fill}% of A4)`,
     );
     if (pages !== 1) {
-      console.error(`build-cv: ${t.route} printed to ${pages} pages, expected exactly 1`);
-      exitCode = 1;
+      const message = `${t.route} printed to ${pages} pages, expected exactly 1`;
+      if (allowOverflow) {
+        console.warn(`build-cv: WARNING ${message} (CV_ALLOW_OVERFLOW=1, local build only)`);
+      } else {
+        console.error(`build-cv: ${message}`);
+        exitCode = 1;
+      }
     }
   }
 } catch (error) {
