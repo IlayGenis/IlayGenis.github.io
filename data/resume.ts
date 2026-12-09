@@ -225,12 +225,12 @@ export const resume: ResumeData = {
       {
         title: "BA in Film and Television — Cinematography",
         detail: "Tel Aviv University · 2022–2025",
-        text: "Freelance director of photography on short films; shot and edited social video for public and cultural institutions. Set work is planning around constraints, in a crew, with no spare time and no budget for mistakes.",
+        text: "Freelance director of photography on short films; shot and edited social video for public and cultural institutions. Set work is planning around constraints, in a crew.",
       },
       {
         title: "Systems, Networks & Cybersecurity Training",
         detail: "See Security International College\n2021–2022",
-        text: "Two courses: System and Network Practitioner & Cyber Security Preparation, and Cyber SOC Analyst. Covered networking, Linux, Python, security fundamentals, and incident response.",
+        text: "System and Network Practitioner & Cyber Security Preparation, and Cyber SOC Analyst: networking, Linux, Python, incident response.",
       },
     ],
     labels: {
