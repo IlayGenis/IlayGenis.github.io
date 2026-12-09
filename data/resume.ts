@@ -6,7 +6,7 @@ export const resume: ResumeData = {
   name: "Ilay Genis",
   title: "AI Solutions Engineer",
   summary:
-    "AI Solutions Engineer with hands-on production experience delivering AI agents, integrations and operational systems for real clients.",
+    "AI Solutions Engineer with hands-on production experience delivering AI agents, integrations and an operations system for real clients.",
   nav: {
     work: "Work",
     about: "Experience",
@@ -55,19 +55,19 @@ export const resume: ResumeData = {
     items: [
       {
         title: "Business needs → technical requirements",
-        text: "Discovery conversations with clients, turned into a brief the builder can work from: the goal, what counts as success, what the agent collects and delivers, and where it stops.",
+        text: "Discovery conversations with clients, turned into a brief the builder can work from: the goal, what counts as success, what the agent collects and delivers, and where it stops. From there, through testing and staged pilots, to a client who can run the agent from the dashboard.",
       },
       {
         title: "Build, test, investigate",
-        text: "Voice agents for inbound service and outbound campaigns, evaluated scenario by scenario before any live call. Each failure logged with the call, the turn and the root cause. Issues in the engine, the platform that runs the calls, reproduced and reported to the team that builds it.",
+        text: "Voice agents for inbound service and outbound campaigns, tested scenario by scenario on real calls, with every fix followed by a regression rerun. Issues in the engine, the platform that runs the calls, reproduced and reported to the team that builds it, with a proposed fix where I had one.",
       },
       {
         title: "Tools and integrations",
         text: "JavaScript tools that connect the agent to the business: leads, removal requests and CRM actions, through webhooks and Google Apps Script.",
       },
       {
-        title: "Campaign analysis and data",
-        text: "Reviewing outbound campaign results with scripts and targeted LLM analysis, with written rules for what counts as a finding.",
+        title: "Campaign responsibility and review",
+        text: "A month responsible for the outbound campaign clients: running their campaigns and reviewing the results with scripts and targeted LLM analysis, under written rules for what counts as a finding.",
       },
       {
         title: "Complete systems with coding agents",
@@ -149,7 +149,7 @@ export const resume: ResumeData = {
     download: "Download PDF",
     back: "Back to the site",
     summary:
-      "AI Solutions Engineer with hands-on production experience delivering AI agents, integrations, and operational systems for businesses. Worked across client discovery, solution design, implementation, testing, and debugging on Hebrew voice agents and a WhatsApp delivery operations system.",
+      "AI Solutions Engineer with hands-on production experience delivering AI agents, integrations, and an operations system for businesses. Worked across client discovery, solution design, implementation, testing, and debugging on Hebrew voice agents and a WhatsApp delivery operations system.",
     available: "Open to work",
     location: "Tel Aviv, Israel · Temporarily abroad; returning in early January 2027",
     personal: "Native Hebrew · Fluent English.",
@@ -160,7 +160,7 @@ export const resume: ResumeData = {
       items: [
         {
           title: "Solution Design",
-          text: "Translated client discovery into implementation briefs defining success criteria, agent behavior, handoffs, and integration requirements.",
+          text: "Translated client discovery into implementation briefs defining success criteria, agent behavior, handoffs, and integration requirements, then took agents through staged pilots to client handover.",
         },
         {
           title: "AI Agent Development & Evaluation",
