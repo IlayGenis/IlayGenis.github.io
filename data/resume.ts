@@ -191,9 +191,9 @@ export const resume: ResumeData = {
           "Turned a client’s request for a WhatsApp agent into a production operations system for a nationwide delivery company (TypeScript, Node.js, Supabase), tested in a simulator I built. The owner moved from running every order by phone to supervising from a dashboard.",
       },
       "campaign-review": {
-        title: "Outbound Campaign Analysis & Failure Diagnosis",
+        title: "Outbound Campaign Review at Scale",
         summary:
-          "Developed a campaign analysis process: two code-based transcript filters (length, call stage), LLM analysis, and findings review. Also diagnosed a result-recording failure using a same-day control campaign.",
+          "Ran outbound campaigns of thousands of calls a day for a month. Built a review (Python filters, LLM analysis, every finding checked) that caught leads and removals the agent recorded wrongly or missed.",
       },
       "voice-agent-playbook": {
         title: "Voice Agent Evaluation Playbook",
@@ -412,33 +412,34 @@ export const resume: ResumeData = {
       slug: "campaign-review",
       number: "C",
       category: "OUTBOUND CAMPAIGNS",
-      title: "Campaign oversight with code and AI.",
+      title: "Thousands of calls a day, and a way to check them.",
       summary:
-        "Running outbound campaigns and analyzing their results: a layered workflow of scripts and LLM analysis, written rules for what counts as a finding, and the diagnosis of a failure in recording results.",
+        "A month as the person responsible for the outbound campaign clients: building and running their voice agents, and a review that made campaigns of thousands of calls a day possible to check. It exposed a recurring tool-calling failure, led to an engineering proposal, and kept catching the cases a tool-level gate could not see. Separately, a same-day control campaign isolated a failure in how results were recorded.",
       cardSummary:
-        "Developed a two-stage filtering workflow for outbound campaign transcripts, followed by LLM analysis. I personally reviewed the model’s findings before reporting to clients, and investigated failures in campaign result recording.",
-      status: "Used across outbound campaigns",
-      technologies: ["Scripts", "LLM", "Findings review"],
+        "For a month I was responsible for the outbound campaign clients, with campaigns of thousands of calls a day. I built a review that narrowed the calls with Python scripts and an LLM, went through every finding myself, and used it to catch the leads and removals the agent recorded wrongly or missed.",
+      status: "A month of live campaigns",
+      technologies: ["Python", "JavaScript", "Regex", "LLM"],
       diagram: {
         label: "FROM DATA TO DECISION",
-        steps: ["Extract", "Filter", "Analyze", "Findings"],
-        caption: "How to read a campaign without reading every transcript",
+        steps: ["Filter", "Analyze", "Verify", "Correct"],
+        caption: "How to check a campaign without reading every call",
       },
-      role: "For a period, the outbound campaign clients were my day-to-day: analyzing each campaign’s results, investigating agent and tool failures that kept coming back, applying the fixes that were on my side, and reporting to the client.",
+      role: "For a month I was responsible day to day for the outbound campaign clients: building their voice agents, preparing and running the campaigns, monitoring the results, fixing what was on my side, escalating what belonged to the engine team, and reporting to each client.",
       sections: [
         {
           title: "What was needed",
           paragraphs: [
-            "An outbound campaign produces many transcripts in a few hours, and the client is waiting for a verdict. Reading everything through an LLM is expensive, and worse, it invites conclusions the data cannot support: a report can point at an agent problem or a tool problem, but a pattern a script flagged is still not a finding.",
+            "Some of the outbound campaigns reached thousands of calls a day. Each one left hours of transcripts behind, and the client was waiting for a verdict: is the agent producing leads, are removal requests honored, is a tool failing. Reading every call was impossible. Sending everything to an LLM was expensive, and its answers sound certain even where the transcript cannot support them. A script is cheap, but it only flags patterns, and a flagged pattern is still not a finding.",
             "The verdict decides real things: whether the agent’s opening changes, whether a tool gets fixed, whether the campaign keeps dialing. So the question is how to analyze a campaign without running everything through a model, and without letting a script decide what happened to a person on a call.",
           ],
         },
         {
-          title: "Running a campaign",
+          title: "Running the campaigns",
           paragraphs: [
-            "Before the first call there is a list and a process. The dial list is built from the client’s files: everyone who asked to be removed comes off it, from every source that has removals, and invalid numbers go to a separate file. On one of those passes I found a bug in the engine, the platform that runs the calls: a removal request said aloud on a call that was never recorded. The lists themselves go through a quality pass with coding agents: every record checked against its source, first names corrected, and the rejected records reviewed in both directions before anyone is dialed.",
-            "The process I wrote for new outbound clients runs from the discovery call to the client operating on their own, with three gates before any pilot campaign: a check by whoever is responsible for the client after a batch of control calls, the client’s approval, and an end-to-end test of every integration. The pilot then grows in batches, with fixes between batches and under my supervision, until the agent has been through enough pilots and passes to the client’s control.",
-            "When a client wanted to know which script works, four variants of the same agent ran side by side into one intake sheet, routed by agent and by outcome type, with a quarantine tab for anything the routing could not identify, so that nothing was guessed. The variants got a private copy of the removal tool, so the experiment never touched a tool shared with a live agent.",
+            "Every client sat at a stage: live, pilot, fixes, build, or not yet built. A client waiting on a business decision got a separate risk mark instead, because being at risk is not a stage. Some work also decided other work: a pilot with one client would settle the next step for others in the same industry, and a test of the agent’s voice at one client would answer a question for every agent, whether a robotic voice drives early hang-ups. Those dependencies set my priorities.",
+            "Before the first call there was a list and a process. I built each dial list from the client’s files: everyone who had asked to be removed came off it, from every source that had removals, and invalid numbers went to a separate file. On one of those passes I found a bug in the engine, the platform that runs the calls: a removal request said aloud on a call that was never recorded. The lists themselves went through a quality pass with coding agents: every record checked against its source, first names corrected, and the rejected records reviewed in both directions before anyone was dialed.",
+            "The process I wrote for new outbound clients covered everything from the discovery call to the client operating on their own. It set three gates before any pilot campaign: a check by whoever is responsible for the client after a batch of control calls, the client’s approval, and an end-to-end test of every integration. After them, the pilot was to grow in batches, with fixes between batches and under my supervision, until the agent had been through enough pilots to pass to the client’s control.",
+            "When a client wanted to know which script worked, four variants of the same agent ran side by side into one intake sheet, routed by agent and by outcome type, with a quarantine tab for anything the routing could not identify, so that nothing was guessed. The variants got a private copy of the removal tool, so the experiment never touched a tool shared with a live agent.",
           ],
         },
         {
@@ -452,27 +453,35 @@ export const resume: ResumeData = {
           title: "From transcripts to findings",
           paragraphs: [
             "Filtering was needed for two reasons. Many calls never became a real conversation, and most of the text in a campaign was the agent repeating its own script, so sending everything to a model meant paying mostly for the same lines. Word-list shortcuts did not hold up either: matching customer speech against a list missed most removal requests.",
-            "So scripts filtered the transcripts in two layers before any model saw them. The first looked at transcript length. The second looked at how far the conversation got: the opening, the pitch, the closing question. The filtering improved as the work went on: an early cut by turn count alone was dropped once it turned out to skip calls the agent had ended itself, and the criteria were refined from there.",
-            "The transcripts that passed both filters went to an LLM, which analyzed them and presented its findings. I read those findings before reporting to the client.",
-            "The written method went further than the scripts. It directed the analysis to calls with a recorded outcome, calls where the closing question got an answer but no outcome followed, and the distinct things customers said. It called for checking that the data was complete, for writing definitions before the analysis, and for a bar on any finding: a verbatim quote, a cross-check against the recorded outcome, and a mark of whether it was measured or assumed, because the absence of a tool event is not proof the tool did not fire. I describe these as written rules, not as automated checks. Metrics are grouped by who has to fix them.",
+            "So Python scripts, built on regular expressions, filtered the transcripts in two layers before any model saw them. The first looked at transcript length. The second looked at how far the conversation got: the opening, the pitch, the closing question. The filtering improved as the work went on: an early cut by turn count alone was dropped once it turned out to skip calls the agent had ended itself, and the criteria were refined from there.",
+            "What passed both filters went to an LLM, which analyzed it and returned candidate findings. I went through every one of them before anything reached the client: some at a glance, others in full, with the logs and not only the transcript. Where a lead or a removal had been missed, I added it after checking.",
+            "The written method went further than the scripts. It directed the analysis to calls with a recorded outcome, calls where the closing question got an answer but no outcome followed, and the distinct things customers said. It called for checking that the data was complete, for writing definitions before the analysis, and for a bar on any finding: a verbatim quote, a cross-check against the recorded outcome, and a mark of whether it was measured or assumed, because the absence of a tool event is not proof the tool did not fire. These were written rules, not automated checks, and the metrics were grouped by who had to fix them.",
+          ],
+        },
+        {
+          title: "When the reply was right and the action was wrong",
+          paragraphs: [
+            "The review kept surfacing the same kind of failure: the agent recorded leads and removals no one had asked for, and missed some that customers did ask for. Both had existed in small numbers, then grew after a move to another company’s model. The case that grew most was the hardest to see: the spoken reply matched the conversation, and the action did not. A customer who did not want a follow-up heard “no problem, have a good day”, and was sent on as a lead without being told.",
+            "That pointed at the decision to fire a tool, not at the conversation. I proposed to the engine team that the two be separated: one model runs the call, and a second, more accurate with tools, reads the context and decides whether a tool should fire. The team chose a related but different design: a check inside the tool itself, which can run a stronger model when the tool is called and stop an action the conversation does not support. It reduced the actions that should not have happened.",
+            "A check inside a tool runs when the tool is called. A lead or a removal the agent did not send never reaches it, so the missed actions stayed with the review: I kept finding them in the calls and, once confirmed, added them myself.",
           ],
         },
         {
           title: "A morning with zero results",
           paragraphs: [
             "One morning a large campaign ran for hours, and the platform recorded zero results while the client’s sheet kept filling up. Everything looked broken at once: the agent, the tools, the engine. I narrowed it with a control group: another campaign on the same day, on the same engine, whose agent used the engine’s built-in tools. Its results were recorded. So the failure lived in the path of the custom tools. Someone else was responsible for that tool, so by the end of the day I sent them a short list of bugs ordered by severity, each with the call identifiers to reproduce it.",
-            "The same day showed why a flag is not a finding. The analysis documented that most rows marked as callback requests did not match what the customer actually said. In the data it covered, removal requests had been marked correctly. That part matters most, because a missed removal is the one mistake a campaign cannot afford. That day is where the version of campaign review described here came from.",
+            "The same day showed why a flag is not a finding. The analysis documented that most rows marked as callback requests did not match what the customer actually said. In that campaign’s data, removal requests had been marked correctly. That part matters most, because a missed removal is the one mistake a campaign cannot afford. The review had started before that morning, but that day shaped the version described here.",
           ],
         },
         {
           title: "Outcome",
           paragraphs: [
-            "The workflow ran for as long as the outbound clients were my day-to-day: filtering first, LLM analysis of what remained, and reading the findings before reporting to the client. When the period ended, every client went to the next person with a handoff document: where things stood, what was blocking, and the next step.",
+            "The review ran through the whole month: scripts first, LLM analysis of what remained, and every finding checked before it reached the client. When my time on the campaigns ended, every client went to the next person with a handoff document: where things stood, what was blocking, and the next step. It ended with what needed attention first, and with the gaps: what it could not hand over, such as contacts, commercial terms and who was responsible for each client, and why each one mattered.",
           ],
         },
       ],
       takeaway:
-        "Use the simplest check that narrows the question, measure only what the data can actually answer, and decide up front what a finding must carry.",
+        "A call that sounds right can still record the wrong thing. Check what the system did, not what the agent said, and know which failures a fix can actually see.",
     },
     {
       slug: "voice-agent-playbook",
