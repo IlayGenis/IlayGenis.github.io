@@ -103,7 +103,6 @@ export interface ResumeData {
     summary: string;
     // First header line: availability, then location. On the site
     // hero.about.location says where; the CV adds availability.
-    available: string;
     location: string;
     // Second header line.
     personal: string;

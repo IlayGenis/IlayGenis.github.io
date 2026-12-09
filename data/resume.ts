@@ -150,7 +150,6 @@ export const resume: ResumeData = {
     back: "Back to the site",
     summary:
       "AI Solutions Engineer with hands-on production experience delivering AI agents, integrations, and an operations system for businesses. Worked across client discovery, solution design, implementation, testing, and debugging on Hebrew voice agents and a WhatsApp delivery operations system.",
-    available: "Open to work",
     location: "Tel Aviv, Israel · Temporarily abroad; returning in early January 2027",
     personal: "Native Hebrew · Fluent English.",
     caseLink: "View case study",

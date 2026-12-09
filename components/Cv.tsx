@@ -33,7 +33,7 @@ export function Cv({ fontClassName }: { fontClassName: string }) {
             {data.title}
           </p>
           <p className="cv-note">
-            {data.cv.available} · {data.cv.location}
+            {data.cv.location}
           </p>
           <p className="cv-note">{data.cv.personal}</p>
           <ul className="cv-links">
