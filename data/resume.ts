@@ -176,7 +176,7 @@ export const resume: ResumeData = {
       ],
       methodTitle: "AI-Assisted Development",
       method:
-        "Claude Code and Codex write much of the code. I am responsible for defining requirements and expected behavior, making integration decisions, and determining which safeguards belong in code rather than the model. I validate the results against written briefs and scenario-based checklists, debug what fails, and test database changes in a separate test schema before production.",
+        "I work spec-first: I define requirements and expected behavior, make integration decisions, and decide which safeguards belong in code, not the model; coding agents (Claude Code, Codex) write much of the code. I validate against written briefs and scenario checklists, and test database changes in a separate schema first.",
     },
     work: {
       "hebrew-voice-agents": {
