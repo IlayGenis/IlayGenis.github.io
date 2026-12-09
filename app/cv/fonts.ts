@@ -13,7 +13,7 @@ export const cvSans = localFont({
     { path: "./fonts/Inter-SemiBold.woff2", weight: "600", style: "normal" },
   ],
   variable: "--font-cv-sans",
-  display: "block",
+  display: "swap",
 });
 
 export const cvMono = localFont({
@@ -22,5 +22,5 @@ export const cvMono = localFont({
     { path: "./fonts/JetBrainsMono-Medium.woff2", weight: "500", style: "normal" },
   ],
   variable: "--font-cv-mono",
-  display: "block",
+  display: "swap",
 });
