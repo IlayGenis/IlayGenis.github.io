@@ -198,7 +198,7 @@ export const resume: ResumeData = {
       "voice-agent-playbook": {
         title: "Voice Agent Evaluation Playbook",
         summary:
-          "Built and maintain a private playbook of 200+ dated voice-agent insights, tagged as measured or hypothesis, including 18 corrections that reversed earlier conclusions; coding agents read it before touching a prompt.",
+          "Built and maintained a private playbook of nearly 400 dated voice-agent insights, each tagged by its evidence, including 21 corrections that reversed earlier conclusions; coding agents read it before touching a prompt.",
       },
     },
     skills: [
@@ -491,13 +491,13 @@ export const resume: ResumeData = {
       category: "MY WORKING METHOD",
       title: "Measurements that lead to insights.",
       summary:
-        "A private knowledge base of what I learn from testing voice agents: 14 topic classes and 200+ dated insights, each tagged as measured or hypothesis, never deleted, only superseded.",
-      status: "Personal, private, in daily use",
+        "A private knowledge base of what I learned from testing voice agents: 17 topic classes and nearly 400 dated insights, each tagged by the evidence behind it, never deleted, only superseded.",
+      status: "Personal and private, built for the voice-agent work",
       technologies: ["Markdown", "Git", "Claude Code", "Evals"],
       diagram: {
         label: "THE LIFE OF AN INSIGHT",
         steps: ["Observe", "Record", "Tag", "Supersede"],
-        caption: "From an observation on a call to a tagged insight, with the measurement behind it",
+        caption: "From an observation on a call to a tagged insight, with the evidence behind it",
       },
       role: "Author and maintainer.",
       sections: [
@@ -508,17 +508,17 @@ export const resume: ResumeData = {
           ],
         },
         {
-          title: "One core document, fourteen topics",
+          title: "One core document, seventeen topics",
           paragraphs: [
             "The base is built as a skill for coding agents. One core document I wrote sets the policy: the language rules, the quoting rule, and the principle that the prompt is a set of principles the agent acts on, not a script it reads out. It defines six things every prompt has to make the agent understand: who it is and whether it called or was called, what it knows, what it offers, how it says it like a person, which details it collects, and how it runs a natural conversation. And it holds a pre-flight checklist, a quality gate before any improvement is declared, and a trace from a bad utterance back to the source that produced it: the fix goes in at the highest layer that explains it, and when the source is the engine, the platform that runs the calls, the prompt is left alone.",
-            "Fourteen topic classes hold the insights: anchors, audio and speech recognition, closing, the measurement gate, identity truth, knowledge, model configuration, prompt craft, prompt versus code, register, system signals, tools, speech prosody and turn flow. In the hierarchy the topics beat the core: on every piece of work the coding agent reads the topic related to what is being solved and looks for a relevant insight. If there is one, it overrides what the core says; if there is none, it gets created when the problem is solved.",
+            "Seventeen topic classes hold the insights: anchors, audio and speech recognition, campaign review, closing, discovery, the evidence gate, identity truth, knowledge, model configuration, openers, prompt craft, prompt versus code, register, system signals, tools, speech prosody and turn flow. In the hierarchy the topics beat the core: on every piece of work the coding agent reads the topic related to what is being solved and looks for a relevant insight. If there is one, it overrides what the core says; if there is none, it gets created when the problem is solved.",
             "Two examples from the core. The quoting rule: no example sentences in the prompt, neither on the side of what the customer says nor on the side of what the agent answers. Quoting the customer teaches the model string matching instead of a situation, and several example answers do not produce variety, they produce a wrong choice. What used to be an example is written as what has to get through to the customer, in my own words, and the wording stays the model’s. And the pace rule: one change, one call, one change. A pile of fixes with no call between them makes it impossible to attribute anything, and on one night three of the fixes themselves were the source of the next failure.",
           ],
         },
         {
           title: "What every insight must carry",
           paragraphs: [
-            "Every insight carries the same fields: tag, model, context, observation, finding, implication and, when it replaces an older insight, what it supersedes. A dated insight beats a stated principle. An insight is never deleted or reworded; a reversal is a new record that points at the old one. Each insight has one home, and an insight measured on a different model is read as a hypothesis whatever its tag. Anything unclassifiable goes to an inbox, so that deciding where it belongs never delays writing it down.",
+            "Every insight carries the same fields: tag, model, context, observation, finding, implication and, when it replaces an older insight, what it supersedes. A dated insight beats a stated principle. An insight is never deleted or reworded; a reversal is a new record that points at the old one. Each insight has one home, and an insight measured on a different model is read as a hypothesis whatever its tag. Anything unclassifiable goes to an inbox, so that deciding where it belongs never delays writing it down. Later I made the tags stricter: a tag says what evidence there is, not how important the insight is, and “validated” means seen on a live call. Going back over older insights marked that way, I found many that had only been read in the engine’s code. They were reclassified, and the records themselves were left as written: an index says how each one is now read.",
           ],
         },
         {
@@ -536,7 +536,7 @@ export const resume: ResumeData = {
         {
           title: "Outcome",
           paragraphs: [
-            "Most insights are measured, about a fifth are still hypotheses, and eighteen are corrections that reversed something I believed earlier. The corrections are the point. For example, the decision on which language to write the prompt in: it moved to English to save tokens, and came back to Hebrew when a whole campaign showed no difference in quality, because a prompt in Hebrew demonstrates the spoken language instead of describing it. The cost in tokens was measured and accepted, also because the prompt is cached anyway, so the difference did not justify English alone. Teaching the model how to speak the language won. The base is personal and private, and it is in daily use: the core document is the first thing a coding agent reads before touching a prompt, and a failed call is looked up by its topic before it is argued about. It is the working method behind every agent in the first case study.",
+            "About half of the insights were seen on a live call, about a fifth were read in code only, about a sixth are still hypotheses, and twenty-one are corrections that reversed something I believed earlier. The corrections are the point. For example, the decision on which language to write the prompt in: it moved to English to save tokens, and came back to Hebrew when a whole campaign showed no difference in quality, because a prompt in Hebrew demonstrates the spoken language instead of describing it. The cost in tokens was measured and accepted, also because the prompt is cached anyway, so the difference did not justify English alone. Teaching the model how to speak the language won. The base is personal and private, and it was built for the voice-agent work: the core document was the first thing a coding agent read before touching a prompt, and a failed call was looked up by its topic before it was argued about. It is the working method behind the agents in the first case study and the campaign review in the third.",
           ],
         },
       ],
