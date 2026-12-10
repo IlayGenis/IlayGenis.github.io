@@ -5,8 +5,10 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "postbuild": "node scripts/build-cv.mjs && node scripts/build-og.mjs",
+    "postbuild": "node scripts/build-cv.mjs && node scripts/build-og.mjs && node scripts/check-discovery.mjs",
     "cv": "node scripts/build-cv.mjs",
+    "check:discovery": "node scripts/check-discovery.mjs",
+    "check:live": "node scripts/check-live.mjs",
     "lint": "eslint ."
   },
   "dependencies": {

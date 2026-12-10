@@ -14,6 +14,14 @@ const data = resume;
 const url = (path: string) => `${siteOrigin}${path}`;
 
 const personId = url("/#person");
+
+// The degree's institution, from the CV education entry ("BA in …"), whose
+// detail line reads "<institution> · <years>". scripts/check-discovery.mjs
+// fails the build if this stops resolving to a name.
+const university = data.cv.education
+  .find((item) => item.title.startsWith("BA "))
+  ?.detail.split(" · ")[0]
+  .trim();
 const websiteId = url("/#website");
 
 const person: Node = {
@@ -30,7 +38,12 @@ const person: Node = {
     .filter((href) => /linkedin\.com|github\.com/.test(href)),
   // hero.about.personal: "Native Hebrew, fluent English."
   knowsLanguage: ["Hebrew", "English"],
-  knowsAbout: data.hero.focus,
+  // The site's focus areas, then the CV's skills list, as written there: no
+  // proficiency levels (decision 10/12/2026).
+  knowsAbout: [...new Set([...data.hero.focus, ...data.cv.skills])],
+  ...(university && {
+    alumniOf: { "@type": "CollegeOrUniversity", name: university },
+  }),
 };
 
 const website: Node = {

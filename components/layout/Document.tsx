@@ -19,7 +19,12 @@ export function Document({ children }: { children: ReactNode }) {
       lang="en"
       className={`${inter.variable} ${mono.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        {/* Points agents to /llms.txt (llmstxt.org v2.1). React hoists this
+            <link> into <head>; the Metadata API has no field for rel=describedby. */}
+        <link rel="describedby" href="/llms.txt" />
+        {children}
+      </body>
     </html>
   );
 }
