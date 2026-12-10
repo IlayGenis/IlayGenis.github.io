@@ -150,7 +150,6 @@ export const resume: ResumeData = {
     back: "Back to the site",
     summary:
       "AI Solutions Engineer with hands-on production experience delivering AI agents, integrations, and an operations system for businesses. Worked across client discovery, solution design, implementation, testing, and debugging on Hebrew voice agents and a WhatsApp delivery operations system.",
-    available: "Open to work",
     location: "Tel Aviv, Israel · Temporarily abroad; returning in early January 2027",
     personal: "Native Hebrew · Fluent English.",
     caseLink: "View case study",
@@ -177,7 +176,7 @@ export const resume: ResumeData = {
       ],
       methodTitle: "AI-Assisted Development",
       method:
-        "Claude Code and Codex write much of the code. I am responsible for defining requirements and expected behavior, making integration decisions, and determining which safeguards belong in code rather than the model. I validate the results against written briefs and scenario-based checklists, debug what fails, and test database changes in a separate test schema before production.",
+        "I work spec-first: I define requirements and expected behavior, make integration decisions, and decide which safeguards belong in code, not the model; coding agents (Claude Code, Codex) write much of the code. I validate against written briefs and scenario checklists, and test database changes in a separate schema first.",
     },
     work: {
       "hebrew-voice-agents": {
@@ -225,12 +224,12 @@ export const resume: ResumeData = {
       {
         title: "BA in Film and Television — Cinematography",
         detail: "Tel Aviv University · 2022–2025",
-        text: "Freelance director of photography on short films; shot and edited social video for public and cultural institutions. Set work is planning around constraints, in a crew, with no spare time and no budget for mistakes.",
+        text: "Freelance director of photography on short films; shot and edited social video for public and cultural institutions. Set work is planning around constraints, in a crew.",
       },
       {
         title: "Systems, Networks & Cybersecurity Training",
         detail: "See Security International College\n2021–2022",
-        text: "Two courses: System and Network Practitioner & Cyber Security Preparation, and Cyber SOC Analyst. Covered networking, Linux, Python, security fundamentals, and incident response.",
+        text: "System and Network Practitioner & Cyber Security Preparation, and Cyber SOC Analyst: networking, Linux, Python, incident response.",
       },
     ],
     labels: {
